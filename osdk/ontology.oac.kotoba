@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7523
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.woodworkingmachineoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7523")
+  (:iri-base "https://itonami.cloud/ns/woodworking-machine-operations#")
+
+  (class :woodworking-machine-operations/WoodworkingMachine
+    (:extends [:kotoba/Resource])
+    (:implements [:woodworking-machine-operations/DomainGovernedArtifact])
+    (:primary-key :woodworking-machine-operations/machineId)
+    (:required [:woodworking-machine-operations/machineId :woodworking-machine-operations/machineName :woodworking-machine-operations/machineType :woodworking-machine-operations/bladeSpeedRpm :woodworking-machine-operations/feedRateMmPerMin :woodworking-machine-operations/lastCalibration :woodworking-machine-operations/isOperational :woodworking-machine-operations/operatorId])
+    (:invariant "measuredDimensionMm >= (targetDimensionMm - toleranceBandMm) AND measuredDimensionMm <= (targetDimensionMm + toleranceBandMm)")
+    (:meaning "Hard invariant enforcing that a proposed cut's measured dimension falls within the registered [target − tolerance, target + tolerance] band."))
+
+  (class :woodworking-machine-operations/CutRunPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:woodworking-machine-operations/DomainGovernedArtifact])
+    (:primary-key :woodworking-machine-operations/planId)
+    (:required [:woodworking-machine-operations/planId :woodworking-machine-operations/targetDimensionMm :woodworking-machine-operations/toleranceBandMm :woodworking-machine-operations/orderedQuantity :woodworking-machine-operations/unitsProduced :woodworking-machine-operations/materialGrade :woodworking-machine-operations/status :woodworking-machine-operations/machineId])
+    (:invariant "unitsProduced <= orderedQuantity")
+    (:meaning "Hard invariant enforcing that a proposed run's units produced must not exceed the registered ordered quantity."))
+
+  (class :woodworking-machine-operations/MaterialFeedRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:woodworking-machine-operations/DomainGovernedArtifact])
+    (:primary-key :woodworking-machine-operations/robotId)
+    (:required [:woodworking-machine-operations/robotId :woodworking-machine-operations/robotName :woodworking-machine-operations/feedCapacityKg :woodworking-machine-operations/currentLoadKg :woodworking-machine-operations/isAuthorized :woodworking-machine-operations/lastDispatch :woodworking-machine-operations/planId])
+    (:invariant "MaterialFeedRobot.isAuthorized == true IFF GovernorDecision.decisionOutcome == 'approve' AND GovernorDecision.isHumanEscalation == false")
+    (:meaning "The woodworking machine governor never dispatches hardware directly; it only gates what the material-feed robot may execute."))
+
+  (class :woodworking-machine-operations/QualityInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:woodworking-machine-operations/DomainGovernedArtifact])
+    (:primary-key :woodworking-machine-operations/inspectionId)
+    (:required [:woodworking-machine-operations/inspectionId :woodworking-machine-operations/measuredDimensionMm :woodworking-machine-operations/toleranceResult :woodworking-machine-operations/defectDescription :woodworking-machine-operations/inspectedAt :woodworking-machine-operations/requiresHumanSignOff :woodworking-machine-operations/planId])
+    (:invariant "IF QualityInspection.toleranceResult == 'fail' OR QualityInspection.defectDescription != '' THEN GovernorDecision.isHumanEscalation == true")
+    (:meaning "Un-guarded blade operations and quality inspection failures always escalate to human sign-off."))
+
+  (class :woodworking-machine-operations/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:woodworking-machine-operations/DomainGovernedArtifact])
+    (:primary-key :woodworking-machine-operations/operatorId)
+    (:required [:woodworking-machine-operations/operatorId :woodworking-machine-operations/operatorName :woodworking-machine-operations/iscoCode :woodworking-machine-operations/certificationLevel :woodworking-machine-operations/safetyTrainingDate :woodworking-machine-operations/isCertified])
+    (:invariant "IF WoodworkingMachine.isOperational == true THEN OperatorProfile.isCertified == true AND OperatorProfile.iscoCode == '7523'")
+    (:meaning "An operator must hold current certification to be associated with an operational woodworking machine."))
+
+  (class :woodworking-machine-operations/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:woodworking-machine-operations/DomainGovernedArtifact])
+    (:primary-key :woodworking-machine-operations/decisionId)
+    (:required [:woodworking-machine-operations/decisionId :woodworking-machine-operations/decisionOutcome :woodworking-machine-operations/reasonCode :woodworking-machine-operations/decidedAt :woodworking-machine-operations/isHumanEscalation :woodworking-machine-operations/planId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording the woodworking machine governor's decision (approve, hold, or escalate) for a cut run plan."))
+
+  (relation :woodworking-machine-operations/machineOperatesPlan
+    (:from :woodworking-machine-operations/WoodworkingMachine)
+    (:to :woodworking-machine-operations/CutRunPlan)
+    (:foreign-key :woodworking-machine-operations/machineId))
+
+  (relation :woodworking-machine-operations/planAssignedRobot
+    (:from :woodworking-machine-operations/CutRunPlan)
+    (:to :woodworking-machine-operations/MaterialFeedRobot)
+    (:foreign-key :woodworking-machine-operations/planId))
+
+  (relation :woodworking-machine-operations/planInspectedBy
+    (:from :woodworking-machine-operations/CutRunPlan)
+    (:to :woodworking-machine-operations/QualityInspection)
+    (:foreign-key :woodworking-machine-operations/planId))
+
+  (relation :woodworking-machine-operations/operatorOperatesMachine
+    (:from :woodworking-machine-operations/OperatorProfile)
+    (:to :woodworking-machine-operations/WoodworkingMachine)
+    (:foreign-key :woodworking-machine-operations/operatorId))
+
+  (relation :woodworking-machine-operations/planGovernedByDecision
+    (:from :woodworking-machine-operations/CutRunPlan)
+    (:to :woodworking-machine-operations/GovernorDecision)
+    (:foreign-key :woodworking-machine-operations/planId))
+
+  (action :woodworking-machine-operations/propose-cut-run
+    (:target :woodworking-machine-operations/CutRunPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new cut run plan with target dimensions, tolerance band, and ordered quantity for governor review."))
+
+  (action :woodworking-machine-operations/approve-cut-run
+    (:target :woodworking-machine-operations/CutRunPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a proposed cut run plan after dimensional tolerance and production ceiling invariants are verified."))
+
+  (action :woodworking-machine-operations/record-quality-inspection
+    (:target :woodworking-machine-operations/QualityInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a quality inspection result including measured dimension and tolerance pass/fail determination."))
+
+  (action :woodworking-machine-operations/escalate-to-human-signoff
+    (:target :woodworking-machine-operations/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Force escalation of a governor decision to human approval, required for unguarded blade operations and quality inspection failures."))
+
+  (action :woodworking-machine-operations/authorize-robot-dispatch
+    (:target :woodworking-machine-operations/MaterialFeedRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grant the material feed robot authorization to execute a governor-approved cut run plan."))
+
+)
