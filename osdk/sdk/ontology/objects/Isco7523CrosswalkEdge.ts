@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CutRunPlan } from './CutRunPlan.js';
+import type { Isco7523ConceptNode } from './Isco7523ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityInspection {
+export namespace Isco7523CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'defectDescription'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectedAt'
-    | 'inspectionId'
-    | 'measuredDimensionMm'
-    | 'planId'
-    | 'requiresHumanSignOff'
-    | 'toleranceResult'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inspectedPlan: $SingleLinkAccessor<CutRunPlan>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7523ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +58,9 @@ export namespace QualityInspection {
     /**
      *   property status: active
      *
-     *   display name: 'DefectDescription'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly defectDescription: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace QualityInspection {
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredDimensionMm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredDimensionMm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanSignOff'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly requiresHumanSignOff: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ToleranceResult'
-     */
-    readonly toleranceResult: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace QualityInspection {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityInspection, QualityInspection.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7523CrosswalkEdge, Isco7523CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspection.Props = keyof QualityInspection.Props,
-  > = $Osdk.Instance<QualityInspection, OPTIONS, K>;
+    K extends keyof Isco7523CrosswalkEdge.Props = keyof Isco7523CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7523CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspection.Props = keyof QualityInspection.Props,
+    K extends keyof Isco7523CrosswalkEdge.Props = keyof Isco7523CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityInspection extends $ObjectTypeDefinition {
+export interface Isco7523CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityInspection';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isco7523CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityInspection.ObjectSet;
-    props: QualityInspection.Props;
-    linksType: QualityInspection.Links;
-    strictProps: QualityInspection.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'QualityInspection';
-    description: 'A recorded inspection event verifying dimensional tolerance and finish quality against the cut run plan.';
-    displayName: 'Quality Inspection';
+    objectSet: Isco7523CrosswalkEdge.ObjectSet;
+    props: Isco7523CrosswalkEdge.Props;
+    linksType: Isco7523CrosswalkEdge.Links;
+    strictProps: Isco7523CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7523CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7523 concepts to external registries.';
+    displayName: 'ISCO-7523 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface QualityInspection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectedPlan: $ObjectMetadata.Link<CutRunPlan, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7523ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +193,9 @@ export interface QualityInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectDescription'
+       *   display name: 'CrosswalkEdgeId'
        */
-      defectDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface QualityInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
+       *   display name: 'MappingRelation'
        */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredDimensionMm'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredDimensionMm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'TargetConceptCode'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanSignOff'
+       *   display name: 'TargetSchemeCode'
        */
-      requiresHumanSignOff: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ToleranceResult'
-       */
-      toleranceResult: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface QualityInspection extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityInspection';
+    rid: 'ri.Isco7523CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityInspection = {
+export const Isco7523CrosswalkEdge = {
   type: 'object',
-  apiName: 'QualityInspection',
+  apiName: 'Isco7523CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityInspection',
+    rid: 'ri.Isco7523CrosswalkEdge',
   },
-} satisfies QualityInspection & { internalDoNotUseMetadata: { rid: string } } as QualityInspection;
+} satisfies Isco7523CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7523CrosswalkEdge;

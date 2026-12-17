@@ -1,22 +1,16 @@
-export {
-  approveCutRun,
-  authorizeRobotDispatch,
-  escalateToHumanSignoff,
-  proposeCutRun,
-  recordQualityInspection,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CutRunPlan,
-  GovernorDecision,
-  MaterialFeedRobot,
-  OperatorProfile,
-  QualityInspection,
-  WoodworkingMachine,
+  RepositoryAnchor,
+  Isco7523ConceptNode,
+  Isco7523CrosswalkEdge,
+  Isco7523Receipt,
+  Isco7523SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

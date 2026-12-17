@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveCutRun {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,53 +53,35 @@ export namespace approveCutRun {
       nullable: false;
       type: 'string';
     };
-    machineId: {
-      displayName: 'MachineId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    materialGrade: {
-      displayName: 'MaterialGrade';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    orderedQuantity: {
-      displayName: 'OrderedQuantity';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    planId: {
-      displayName: 'PlanId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    targetDimensionMm: {
-      displayName: 'TargetDimensionMm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    toleranceBandMm: {
-      displayName: 'ToleranceBandMm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    unitsProduced: {
-      displayName: 'UnitsProduced';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,10 +98,16 @@ export namespace approveCutRun {
   };
 
   /**
-   * Approve a proposed cut run plan after dimensional tolerance and production ceiling invariants are verified.
+   * Record a verified crosswalk edge from ISCO-7523.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,21 +115,15 @@ export namespace approveCutRun {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly machineId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly materialGrade?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderedQuantity: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly planId: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly targetDimensionMm: ActionParam.PrimitiveType<'double'>;
-
-    readonly toleranceBandMm: ActionParam.PrimitiveType<'double'>;
-
-    readonly unitsProduced?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace approveCutRun {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approve a proposed cut run plan after dimensional tolerance and production ceiling invariants are verified.
+     * Record a verified crosswalk edge from ISCO-7523.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveCutRun.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveCutRun.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Approve a proposed cut run plan after dimensional tolerance and production ceiling invariants are verified.
+ * Record a verified crosswalk edge from ISCO-7523.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [machineId]
- * @param {ActionParam.PrimitiveType<"string">} [materialGrade]
- * @param {ActionParam.PrimitiveType<"integer">} orderedQuantity
- * @param {ActionParam.PrimitiveType<"string">} planId
- * @param {ActionParam.PrimitiveType<"string">} [status]
- * @param {ActionParam.PrimitiveType<"double">} targetDimensionMm
- * @param {ActionParam.PrimitiveType<"double">} toleranceBandMm
- * @param {ActionParam.PrimitiveType<"integer">} [unitsProduced]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveCutRun extends ActionDefinition<approveCutRun.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveCutRun';
-    description: 'Approve a proposed cut run plan after dimensional tolerance and production ceiling invariants are verified.';
-    displayName: 'Approve Cut Run';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-7523.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      CutRunPlan: {
+      Isco7523CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveCutRun.ParamsDefinition;
-    rid: 'ri.action.approve-cut-run';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-cut-run';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: approveCutRun.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'approveCutRun';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'approve-cut-run';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveCutRun: approveCutRun = {
-  apiName: 'approveCutRun',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'approve-cut-run',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
