@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CutRunPlan } from './CutRunPlan.js';
+import type { Isco7523SchemeEntry } from './Isco7523SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaterialFeedRobot {
+export namespace Isco7523Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentLoadKg'
     | 'egressPermitted'
     | 'executionMode'
-    | 'feedCapacityKg'
     | 'governanceStatus'
-    | 'isAuthorized'
-    | 'lastDispatch'
-    | 'planId'
-    | 'robotId'
-    | 'robotName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedPlan: $SingleLinkAccessor<CutRunPlan>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7523SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentLoadKg'
+     *   display name: 'CreatedAt'
      */
-    readonly currentLoadKg: $PropType['double'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +64,45 @@ export namespace MaterialFeedRobot {
     /**
      *   property status: active
      *
-     *   display name: 'FeedCapacityKg'
-     */
-    readonly feedCapacityKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAuthorized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAuthorized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDispatch'
+     *   display name: 'ReceiptId'
      */
-    readonly lastDispatch: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RootCid'
      */
-    readonly robotId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly robotName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace MaterialFeedRobot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaterialFeedRobot, MaterialFeedRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7523Receipt, Isco7523Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialFeedRobot.Props = keyof MaterialFeedRobot.Props,
-  > = $Osdk.Instance<MaterialFeedRobot, OPTIONS, K>;
+    K extends keyof Isco7523Receipt.Props = keyof Isco7523Receipt.Props,
+  > = $Osdk.Instance<Isco7523Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialFeedRobot.Props = keyof MaterialFeedRobot.Props,
+    K extends keyof Isco7523Receipt.Props = keyof Isco7523Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaterialFeedRobot extends $ObjectTypeDefinition {
+export interface Isco7523Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaterialFeedRobot';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isco7523Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaterialFeedRobot.ObjectSet;
-    props: MaterialFeedRobot.Props;
-    linksType: MaterialFeedRobot.Links;
-    strictProps: MaterialFeedRobot.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'MaterialFeedRobot';
-    description: 'An autonomous robot responsible for feeding raw stock into the woodworking machine; gated by the governor, never dispatches hardware directly.';
-    displayName: 'Material Feed Robot';
+    objectSet: Isco7523Receipt.ObjectSet;
+    props: Isco7523Receipt.Props;
+    linksType: Isco7523Receipt.Links;
+    strictProps: Isco7523Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7523Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7523.';
+    displayName: 'ISCO-7523 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface MaterialFeedRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedPlan: $ObjectMetadata.Link<CutRunPlan, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7523SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentLoadKg'
-       */
-      currentLoadKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +199,45 @@ export interface MaterialFeedRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeedCapacityKg'
-       */
-      feedCapacityKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAuthorized'
+       *   display name: 'OntologyVerificationState'
        */
-      isAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDispatch'
+       *   display name: 'ReceiptId'
        */
-      lastDispatch: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'RepositoryAnchorId'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RootCid'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotName'
+       *   display name: 'SchemeEntryId'
        */
-      robotName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface MaterialFeedRobot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaterialFeedRobot';
+    rid: 'ri.Isco7523Receipt';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaterialFeedRobot = {
+export const Isco7523Receipt = {
   type: 'object',
-  apiName: 'MaterialFeedRobot',
+  apiName: 'Isco7523Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaterialFeedRobot',
+    rid: 'ri.Isco7523Receipt',
   },
-} satisfies MaterialFeedRobot & { internalDoNotUseMetadata: { rid: string } } as MaterialFeedRobot;
+} satisfies Isco7523Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7523Receipt;
